@@ -1,11 +1,12 @@
 &emsp;&emsp;**基本视图组件** (**BasicView**)是FrontWork提供的一款视图组件。它使用 .Net Framework原生的编辑框(TextBox)，下拉框(ComboBox)和标签(Label)等组件来展现我们的配置。下面让我们了解一下基本视图组件：
-![工具箱中的BasicView](./images/basicView_toolBox.png)
+![工具箱中的BasicView](./images/basicView_toolBox.png)  
+
 &emsp;&emsp;将工具箱中的BasicView拖放到窗口上，我们看到了一个标有“Basic View”的矩形控件。右面属性窗口里有两个属性：Configuration，和Model属性：
-![基本视图控件](./images/basicView_component.png)
+![基本视图控件](./images/basicView_component.png)  
 &emsp;&emsp;看起来非常容易理解，Model就是FrontWork中最核心的数据中枢，用来存储视图中的数据。Configuration就是基本视图组件连接的配置中心组件。设置好配置中心组件后，基本视图会从配置中心中读取配置，然后绘制界面。
 
-&emsp;&emsp;现在，让我们把基本视图绑定到我们的《配置中心组件》中所设置的配置中心组件，看看效果（**千万不要忘记在窗口中事先拖放好Configuration组件，否则下图的下拉框中是不会有configuration1这一项的**）：
-![效果图](./images/basicView_configurate.png)
+&emsp;&emsp;现在，让我们把基本视图绑定到我们的《配置中心组件》中所设置的配置中心组件，看看效果（**千万不要忘记在窗口中事先拖放好Configuration组件，否则下图的下拉框中是不会有configuration1这一项的**）：  
+![效果图](./images/basicView_configurate.png)  
 &emsp;&emsp;怎么样，看到左边自动生成的视图，是不是很方便？下面让我们绑定一个Model来提供数据交互的能力：  
 <center>
 
