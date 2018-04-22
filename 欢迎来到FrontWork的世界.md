@@ -14,9 +14,19 @@
 
 &emsp;FrontWork是一款极为先进的轻量级MVVM前端框架，提倡配置优于实现的开发理念，利用极为简单配置文件来配置整个系统的前端业务逻辑，包括数据的展示，条件查询，数据删改，数据验证以及数据和服务器后端的同步工作。简单地说，使用FrontWork，只需要编写配置文件，就可以完成整个桌面程序。接下来，让我带你走进FrontWork的世界。
 
-[基本组件简介](./基本组件简介)  
-[配置中心组件](./配置中心组件(Configuration) )   
-[模型组件](./模型组件(Model) )  
-[基本视图组件](./基本视图组件(BasicView) )  
-[表格视图组件](./表格视图组件(ReoGridView) )  
+**=基本介绍=**  
+[FrontWork的基本组成形式 - 组件简介](./基本组件简介)  
 
+**=配置中心=**  
+[集中所有的配置 - 配置中心组件(Configuration)](./配置中心组件(Configuration) )   
+
+**=模型=**  
+[数据的中枢 - 模型组件(Model)](./模型组件(Model) )  
+
+**=视图=**  
+[简约简单的视图 - 基本视图组件(BasicView)](./基本视图组件(BasicView) )  
+[批量数据的交互 - 表格视图组件(ReoGridView)](./表格视图组件(ReoGridView) )  
+
+**=同步器=**  
+[前后端数据的同步 - 同步器组件简介(ISynchronizer)](./同步器组件(ISynchronizer))  
+[HTTP的API接口必备 - Json&REST同步器组件(JsonRESTSynchronizer)](./Json&REST同步器组件(JsonRESTSynchronizer))
