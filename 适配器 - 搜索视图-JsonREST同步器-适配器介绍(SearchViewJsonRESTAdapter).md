@@ -12,7 +12,7 @@
 >**SearchView**: 绑定的搜索控件  
 >**Synchronizer**: 绑定的JsonREST同步器控件  
 
-&emsp;&emsp;其中后两个属性非常容易理解。要注意的是，这款适配器在运行的时候，必须要配置搜索空间和同步器控件，否则不能工作。而APIFieldNames提供了一套默认值，不加设置即可运行。当我们配置好之后，如果用户在搜索控件上按下图条件设置搜索条件，并点击查询
+&emsp;&emsp;其中后两个属性非常容易理解。要注意的是，这款适配器在运行的时候，必须要配置搜索控件和同步器控件，否则不能工作。而APIFieldNames提供了一套默认值，不加设置即可运行。当我们配置好之后，如果用户在搜索控件上按下图条件设置搜索条件，并点击查询
 ![输入条件图片](./images/searchViewJsonRESTAdapter_test.png)
 
 &emsp;&emsp;那么搜索控件会在其所绑定的JsonRESTSynchronizer中自动设置两条**请求参数**：
