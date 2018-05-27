@@ -13,7 +13,7 @@
 
 </center>
 
-&emsp;&emsp;如上图所示，Configuration对象有三个重要的属性：ConfigurationString，MethodListener和Mode。其中Mode的默认值为"default"。下面让我们来介绍这这些属性的作用。  
+&emsp;&emsp;如上图所示，Configuration对象有两个重要的属性：ConfigurationString，MethodListener。下面让我们来介绍这这些属性的作用。  
 
 # 配置字符串
 &emsp;&emsp;ConfigurationString是配置字符串，采用Json格式的FrontWork配置字符串。用来配置所有的字段，约束，默认值，占位符，联想内容，可视等等。也包括API的相关信息。让我们点击这个属性，看一看FrontWork提供的精致的配置字符串编辑器：
@@ -33,13 +33,8 @@
 
 ![mode字段](./images/configuration_configurationString_mode.png)
 
-&emsp;&emsp;每一个配置模式需要包含一个字段"**mode**"。mode字段的值即为该配置模式的模式名称。显然，mode字段是一个字符串类型。如果省略mode字段，该配置模式的名称默认为"default"，由于配置模式的名称是唯一的，如果有两个配置模式都省略了mode，则会引起配置模式名称的冲突，FrontWork会抛出错误。
-
-&emsp;&emsp;了解了配置模式，配置中心的Mode属性也就很容易理解了：
-
-![Mode属性](./images/configuration_mode.png)
-
-&emsp;&emsp;没错，它就代表该配置中心当前所处的模式。当我们需要切换模式的时候，只需要动态修改这个属性，整个基于FrontWork框架的窗口也会跟着发生变化。
+&emsp;&emsp;每一个配置模式需要包含一个字段"**mode**"。mode字段的值即为该配置模式的模式名称。显然，mode字段是一个字符串类型。如果省略mode字段，该配置模式的名称默认为"default"，由于配置模式的名称是唯一的，如果有两个配置模式都省略了mode，则会引起配置模式名称的冲突，FrontWork会抛出错误。  
+&emsp;&emsp;在一般的FrontWork组件中，都会有Mode属性来决定该组件所执行的配置模式。在需要切换模式的时候，我们往往只需要更改组件的Mode就可以实现模式的切换。
 
 ## 字段配置
 
@@ -53,8 +48,16 @@
 >**displayName**: String = name  
 >字段的显示名称，留空默认等于字段名
 >
+>**type**: String = "object"  
+>字段的类型,可以为如下几种：  
+>"string","int","double","datetime"
+>
 >**placeHolder**: String = null  
 >字段的占位符
+>
+>**defaultValue**: Object = null  
+>字段的默认值  
+>可接受方法监听器函数返回值  
 >
 >**visible**: Boolean = true  
 >字段是否可视
@@ -62,8 +65,9 @@
 >**editable**: Boolean = true  
 >字段是否可编辑
 >
->**values**: ()->Object[] = null  
->字段的可选值（如果填写此项，字段以下拉框形式呈现）
+>**values**: string[] = null  
+>字段的可选值（如果填写此项，字段以下拉框形式呈现）  
+>可接受方法监听器函数返回值
 >
 >**forwardMapper**: (Object)->String = null  
 >字段的前向映射函数  
@@ -91,18 +95,12 @@
 >字段编辑完毕事件函数（用户焦点离开编辑框时触发）  
 >&emsp;参数：用户输入的文字  
 >&emsp;返回值：无
-
-&emsp;&emsp;也许你已经注意到了，上面的属性中，有些是字符串，布尔型，不过也有许多是函数类型，例如values字段：
-![values字段](./images/configuration_fields_values.png)
-&emsp;&emsp;这个简单的函数被写在了配置里，尚且不是很影响整洁性。但是如果是输入联想或者输入完成事件等函数，往往是需要连接后端获取数据的，这种函数动辄数十行。这样的函数我们也需要在配置字符串中全部书写吗？当然不是。
+>
+>**注意：** 所有函数类型的属性，都填写方法监听器中方法的名称（不区分大小写），并以"#"开头。例如，方法监听器中编写了姓名改变事件 NameChanged()，则editEnded属性填写"#nameChanged"。关于方法监听器的介绍，请见下面
 
 # 方法监听器
 
-&emsp;&emsp;在这里，我们介绍一下MethodListener（方法监听器）。顾名思义，方法监听器就是将我们的前端所需要执行的函数集中在这里，当需要调用函数的时候，系统会在MethodListener里查找所需要的函数，进行调用。例如，上面的
-```javascript
-{values:function(){return ["管理员","普通用户","VIP"]} }
-```
-&emsp;这个函数，我们也可以等效地把它写在我们的方法监听器中。下面让我们尝试创建一个方法监听器，并把它绑定到配置中心的default配置模式上。首先新建一个类，类名随意，在这里我们取名为MainFormMethodListener，并继承自MethodListenerBase类：
+&emsp;&emsp;在这里，我们介绍一下MethodListener（方法监听器）。顾名思义，方法监听器就是将我们的前端所需要执行的函数集中在这里，当需要调用函数的时候，系统会在MethodListener里查找所需要的函数，进行调用。上面演示的配置中，我们为"角色"字段的values属性绑定了一个叫做"#roleValues"的方法。下面让我们尝试创建一个方法监听器来实现这个方法。首先新建一个类，类名随意，在这里我们取名为MainFormMethodListener，并继承自MethodListenerBase类：
 
 >方法监听器类（C#）：
 >```CSharp
@@ -126,13 +124,9 @@
 >&emsp;填写我们的方法监听器类名(MainFormMethodListener)和需要应用到的配置模式(default)：
 ![编辑完成MethodListeners](./images/configuration_methodListeners_edit_finished.png)  
 >
->&emsp;最后，将配置文件中的
+>&emsp;最后，在我们需要调用这个方法的字段上，添加该方法：
 >```javascript
->{values:function(){ return ['管理员','普通用户']}}
->```
->&emsp;改为：
->```javascript
->{values: "roleValues"}
+>{values: "#roleValues"}
 >```
 >&emsp;其中"roleValues"就是我们的方法监听器MainFormMethodListener类中的RoleValues函数名。这里要注意，方法监听器中的方法名不区分大小写，但推荐在Json配置文件中按照小驼峰命名法规范书写。
 >

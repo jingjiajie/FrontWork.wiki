@@ -13,10 +13,10 @@
 &emsp;&emsp;Model组件在绑定到配置中心之后，会根据配置中心所配置的所有字段，自动地建立相应的数据表，来提供对数据存储的能力。FrontWork提供的Model组件实现了FrontWork的IModel接口，这个接口规定了模型组件应该提供的所有函数，属性以及事件。为第三方开发提供了方便的参考。IModel规定的所有内容在FrontWork的API文档中均可查阅。作为简单的入门教程，下面，我们介绍几个Model提供的函数：
 ```CSharp
 //增加一行数据，传入参数为字典，字段名对应字段值。返回新增行的行号。
-public long AddRow(Dictionary<String, Object> data)
+public long AddRow(IDictionary<String, Object> data)
 
 //增加若干数据，传入参数为字典数组，分别为每行数据。返回所有新增行对应的行号。
-public long[] AddRows(Dictionary<String, Object>[] data)
+public long[] AddRows(IDictionary<String, Object>[] data)
 
 /*
  * FrontWork中Model的相关函数大多提供了操作一行和操作多行的重载。
@@ -24,13 +24,13 @@ public long[] AddRows(Dictionary<String, Object>[] data)
  */
 
 //插入一行数据，参数为插入的行号和插入行的数据
-public void InsertRow(long row, Dictionary<String, Object> data)
+public void InsertRow(long row, IDictionary<String, Object> data)
 
 //删除一行，参数为行号
 public void RemoveRow(long row)
 
 //更新一行，参数为更新的行号
-public void UpdateRow(long row, Dictionary<string, object> data)
+public void UpdateRow(long row, IDictionary<string, object> data)
 
 //更新单元格，参数为行号，列名和单元格数据
 public void UpdateCell(long row, string columnName, object data)
