@@ -100,7 +100,7 @@
 
 # 方法监听器
 
-&emsp;&emsp;在这里，我们介绍一下MethodListener（方法监听器）。顾名思义，方法监听器就是将我们的前端所需要执行的函数集中在这里，当需要调用函数的时候，系统会在MethodListener里查找所需要的函数，进行调用。上面演示的配置中，我们为"角色"字段的values属性绑定了一个叫做"#roleValues"的方法。下面让我们尝试创建一个方法监听器来实现这个方法。首先新建一个类，类名随意，在这里我们取名为MainFormMethodListener，并继承自MethodListenerBase类：
+&emsp;&emsp;在这里，我们介绍一下MethodListener（方法监听器）。顾名思义，方法监听器就是将我们的前端所需要执行的函数集中在这里，当需要调用函数的时候，系统会在MethodListener里查找所需要的函数，进行调用。上面演示的配置中，我们为"角色"字段的values属性绑定了一个叫做"#roleValues"的方法。下面让我们尝试创建一个方法监听器来实现这个方法。首先新建一个类，类名随意，在这里我们取名为MainFormMethodListener，并标注[MethodListener]注解：
 
 >方法监听器类（C#）：
 >```CSharp
@@ -133,8 +133,5 @@
 >
 >&emsp;这样就大功告成了。如果我们使用了基本视图，我们依旧可以看到和原来一样的效果：
 ![效果图](./images/configuration_preview.png)
-
-
-&emsp;&emsp;是不是很有意思？在同一个地方，既可以放置一个JavaScript函数，又可以放置一个C#函数。这真是FrontWork为开发者提供的一个极为便利的功能。
 
 &emsp;&emsp;有关FrontWork配置中心组件的介绍就是这些。在实际的使用中，FrontWork的配置项并不止于此，有许多其他的配置我们将在后面介绍其他功能组件的时候一起介绍。
