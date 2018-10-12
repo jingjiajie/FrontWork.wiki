@@ -104,8 +104,9 @@
 
 >方法监听器类（C#）：
 >```CSharp
->/*类名可自由取，类需要继承MethodListenerBase基类*/
->public class MainFormMethodListener : MethodListenerBase
+>/*类名可自由取，类需要标注[MethodListener]注解*/
+>[MethodListener]
+>public class MainFormMethodListener
 >{
  >   public string[] RoleValues() /*函数名称可自由取*/
  >   {
